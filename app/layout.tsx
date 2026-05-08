@@ -38,6 +38,9 @@ export default function RootLayout({
               <Link href="/seasons" className="hover:text-foreground">
                 Seasons
               </Link>
+              <Link href="/matches" className="hover:text-foreground">
+                Matches
+              </Link>
               <Link href="/players" className="hover:text-foreground">
                 Players
               </Link>
