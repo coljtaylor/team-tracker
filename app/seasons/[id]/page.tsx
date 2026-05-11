@@ -39,12 +39,17 @@ export default async function SeasonSquadPage(
         title={season.name}
         subtitle={`Squad · ${formatDate(season.startDate)} – ${formatDate(season.endDate)}`}
         action={
-          <Link
-            href="/seasons"
-            className="text-sm text-zinc-600 hover:text-foreground dark:text-zinc-400"
-          >
-            ← All seasons
-          </Link>
+          <div className="flex gap-3 text-sm text-zinc-600 dark:text-zinc-400">
+            <Link
+              href={`/seasons/${season.id}/stats`}
+              className="hover:text-foreground"
+            >
+              Stats →
+            </Link>
+            <Link href="/seasons" className="hover:text-foreground">
+              All seasons
+            </Link>
+          </div>
         }
       />
 
@@ -108,9 +113,12 @@ export default async function SeasonSquadPage(
                 <input type="hidden" name="id" value={ps.id} />
                 <input type="hidden" name="seasonId" value={season.id} />
                 <div className="min-w-[12rem] flex-1">
-                  <div className="font-medium">
+                  <Link
+                    href={`/players/${ps.player.id}`}
+                    className="font-medium hover:underline"
+                  >
                     {ps.player.firstName} {ps.player.lastName}
-                  </div>
+                  </Link>
                   <div className="text-xs text-zinc-600 dark:text-zinc-400">
                     {ps.player.preferredPosition ?? "—"}
                   </div>

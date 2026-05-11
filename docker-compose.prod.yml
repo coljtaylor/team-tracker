@@ -1,0 +1,37 @@
+name: team-tracker-prod
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: team-tracker-postgres-prod
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: team
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env.prod}
+      POSTGRES_DB: team_tracker
+    volumes:
+      - team-tracker-pgdata-prod:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U team -d team_tracker"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: team-tracker:latest
+    container_name: team-tracker-app
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: "postgresql://team:${POSTGRES_PASSWORD}@postgres:5432/team_tracker?schema=public"
+      NODE_ENV: production
+    ports:
+      - "${APP_PORT:-3000}:3000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  team-tracker-pgdata-prod:

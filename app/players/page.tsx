@@ -71,9 +71,12 @@ export default async function PlayersPage() {
                 className="flex items-center justify-between px-4 py-3 gap-4"
               >
                 <div className="min-w-0">
-                  <div className="font-medium">
+                  <Link
+                    href={`/players/${p.id}`}
+                    className="font-medium hover:underline"
+                  >
                     {p.firstName} {p.lastName}
-                  </div>
+                  </Link>
                   <div className="text-xs text-zinc-600 dark:text-zinc-400">
                     {p.preferredPosition ?? "—"} ·{" "}
                     {p._count.appearances} apps · {p._count.goalsScored} goals

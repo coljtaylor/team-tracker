@@ -72,7 +72,13 @@ export default async function SeasonsPage() {
                   {s._count.matches} matches
                 </div>
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-3">
+                <Link
+                  href={`/seasons/${s.id}/stats`}
+                  className="text-sm text-zinc-600 hover:text-foreground dark:text-zinc-400"
+                >
+                  Stats
+                </Link>
                 <Link
                   href={`/seasons/${s.id}/edit`}
                   className="text-sm text-zinc-600 hover:text-foreground dark:text-zinc-400"

@@ -54,7 +54,7 @@ export default async function MatchesPage(props: PageProps<"/matches">) {
     <div>
       <PageHeading
         title="Matches"
-        subtitle="Record results match-by-match. Goals and assists are added per match in the next step."
+        subtitle="Record results match-by-match. Open a match to manage its squad, goals and MOTM."
         action={
           <form className="flex items-center gap-2">
             <Label className="!normal-case !tracking-normal !text-xs">
@@ -183,7 +183,7 @@ export default async function MatchesPage(props: PageProps<"/matches">) {
                   </span>
                   <div className="min-w-0">
                     <Link
-                      href={`/matches/${m.id}/edit`}
+                      href={`/matches/${m.id}`}
                       className="font-medium hover:underline"
                     >
                       {m.venue === Venue.HOME ? "vs" : "at"} {m.opponent}
@@ -199,10 +199,10 @@ export default async function MatchesPage(props: PageProps<"/matches">) {
                     {m.ourScore}–{m.theirScore}
                   </span>
                   <Link
-                    href={`/matches/${m.id}/edit`}
+                    href={`/matches/${m.id}`}
                     className="text-sm text-zinc-600 hover:text-foreground dark:text-zinc-400"
                   >
-                    Edit
+                    Open
                   </Link>
                   <form action={deleteMatch}>
                     <input type="hidden" name="id" value={m.id} />
